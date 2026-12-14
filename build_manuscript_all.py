@@ -672,7 +672,8 @@ para("[Draft in CRediT format — please confirm each author's roles] Conceptual
 h1("Data Sharing Statement")
 para(("MIMIC-IV and eICU are" if HAS_EXT else "MIMIC-IV is") + " available to credentialed users from PhysioNet "
      "(https://physionet.org). The complete analysis code is provided in the Supplementary Material and will be "
-     "released at [GitHub repository URL to be added] and archived on Zenodo (DOI: [to be added]). Derived "
+     "available at https://github.com/awbene/aki-recovery-foundation-models (archived on Zenodo, DOI: [to be added]). "
+     "Derived "
      "patient-level data cannot be shared under the PhysioNet data use agreement. Model licences: t0-alpha and Mitra, "
      "Apache 2.0; TabPFN code, Apache 2.0; TabPFN 2.5 weights, non-commercial licence (tabpfn-2.5-license-v1.1).")
 h1("Use of Artificial Intelligence")
