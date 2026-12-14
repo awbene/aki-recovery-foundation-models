@@ -1,0 +1,17 @@
+# never commit data, derived data, results or manuscripts (PhysioNet data use agreement)
+data/
+results/
+figures/
+logs/
+kidney360_submission/
+*.parquet
+*.npz
+*.npy
+*.csv
+*.xlsx
+*.docx
+*.pdf
+*.png
+*.tif
+refs/esummary.json
+__pycache__/

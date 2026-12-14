@@ -1,0 +1,177 @@
+{
+ "11470385": {
+  "authors": "Steyerberg EW, Harrell FE Jr, Borsboom GJ, Eijkemans MJ, Vergouwe Y, Habbema JD",
+  "title": "Internal validation of predictive models: efficiency of some procedures for logistic regression analysis",
+  "journal": "J Clin Epidemiol",
+  "loc": "2001;54(8):774-81",
+  "doi": "10.1016/s0895-4356(01)00341-9"
+ },
+ "17099194": {
+  "authors": "Vickers AJ, Elkin EB",
+  "title": "Decision curve analysis: a novel method for evaluating prediction models",
+  "journal": "Med Decis Making",
+  "loc": "2006;26(6):565-74",
+  "doi": "10.1177/0272989X06295361"
+ },
+ "22890468": {
+  "authors": "Khwaja A",
+  "title": "KDIGO clinical practice guidelines for acute kidney injury",
+  "journal": "Nephron Clin Pract",
+  "loc": "2012;120(4):c179-84",
+  "doi": "10.1159/000339789"
+ },
+ "24053972": {
+  "authors": "Chawla LS, Davison DL, Brasha-Mitchell E, et al",
+  "title": "Development and standardization of a furosemide stress test to predict the severity of acute kidney injury",
+  "journal": "Crit Care",
+  "loc": "2013;17(5):R207",
+  "doi": "10.1186/cc13015"
+ },
+ "25568178": {
+  "authors": "Kellum JA, Sileanu FE, Murugan R, Lucko N, Shaw AD, Clermont G",
+  "title": "Classifying AKI by Urine Output versus Serum Creatinine Level",
+  "journal": "J Am Soc Nephrol",
+  "loc": "2015;26(9):2231-8",
+  "doi": "10.1681/ASN.2014070724"
+ },
+ "25655065": {
+  "authors": "Koyner JL, Davison DL, Brasha-Mitchell E, et al",
+  "title": "Furosemide Stress Test and Biomarkers for the Prediction of AKI Severity",
+  "journal": "J Am Soc Nephrol",
+  "loc": "2015;26(8):2023-31",
+  "doi": "10.1681/ASN.2014060535"
+ },
+ "26162677": {
+  "authors": "Hoste EA, Bagshaw SM, Bellomo R, et al",
+  "title": "Epidemiology of acute kidney injury in critically ill patients: the multinational AKI-EPI study",
+  "journal": "Intensive Care Med",
+  "loc": "2015;41(8):1411-23",
+  "doi": "10.1007/s00134-015-3934-7"
+ },
+ "27635668": {
+  "authors": "Kellum JA, Sileanu FE, Bihorac A, Hoste EA, Chawla LS",
+  "title": "Recovery after Acute Kidney Injury",
+  "journal": "Am J Respir Crit Care Med",
+  "loc": "2017;195(6):784-791",
+  "doi": "10.1164/rccm.201604-0799OC"
+ },
+ "28239173": {
+  "authors": "Chawla LS, Bellomo R, Bihorac A, et al",
+  "title": "Acute kidney disease and renal recovery: consensus report of the Acute Disease Quality Initiative (ADQI) 16 Workgroup",
+  "journal": "Nat Rev Nephrol",
+  "loc": "2017;13(4):241-257",
+  "doi": "10.1038/nrneph.2017.2"
+ },
+ "30204154": {
+  "authors": "Pollard TJ, Johnson AEW, Raffa JD, Celi LA, Mark RG, Badawi O",
+  "title": "The eICU Collaborative Research Database, a freely available multi-center database for critical care research",
+  "journal": "Sci Data",
+  "loc": "2018;5:180178",
+  "doi": "10.1038/sdata.2018.178"
+ },
+ "31842878": {
+  "authors": "Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW",
+  "title": "Calibration: the Achilles heel of predictive analytics",
+  "journal": "BMC Med",
+  "loc": "2019;17(1):230",
+  "doi": "10.1186/s12916-019-1466-7"
+ },
+ "32025755": {
+  "authors": "Hoste E, Bihorac A, Al-Khafaji A, et al",
+  "title": "Identification and validation of biomarkers of persistent acute kidney injury: the RUBY study",
+  "journal": "Intensive Care Med",
+  "loc": "2020;46(5):943-953",
+  "doi": "10.1007/s00134-019-05919-0"
+ },
+ "32188600": {
+  "authors": "Riley RD, Ensor J, Snell KIE, et al",
+  "title": "Calculating the sample size required for developing a clinical prediction model",
+  "journal": "BMJ",
+  "loc": "2020;368:m441",
+  "doi": "10.1136/bmj.m441"
+ },
+ "33283904": {
+  "authors": "Riley RD, Van Calster B, Collins GS",
+  "title": "A note on estimating the Cox-Snell R(2) from a reported C statistic (AUROC) to inform sample size calculations for developing a prediction model with a binary outcome",
+  "journal": "Stat Med",
+  "loc": "2021;40(4):859-864",
+  "doi": "10.1002/sim.8806"
+ },
+ "34260843": {
+  "authors": "Finlayson SG, Subbaswamy A, Singh K, et al",
+  "title": "The Clinician and Dataset Shift in Artificial Intelligence",
+  "journal": "N Engl J Med",
+  "loc": "2021;385(3):283-286",
+  "doi": "10.1056/NEJMc2104626"
+ },
+ "34267223": {
+  "authors": "Kellum JA, Romagnani P, Ashuntantang G, Ronco C, Zarbock A, Anders HJ",
+  "title": "Acute kidney injury",
+  "journal": "Nat Rev Dis Primers",
+  "loc": "2021;7(1):52",
+  "doi": "10.1038/s41572-021-00284-z"
+ },
+ "34554658": {
+  "authors": "Inker LA, Eneanya ND, Coresh J, et al",
+  "title": "New Creatinine- and Cystatin C-Based Equations to Estimate GFR without Race",
+  "journal": "N Engl J Med",
+  "loc": "2021;385(19):1737-1749",
+  "doi": "10.1056/NEJMoa2102953"
+ },
+ "34642418": {
+  "authors": "Luo XQ, Yan P, Zhang NY, et al",
+  "title": "Machine learning for early discrimination between transient and persistent acute kidney injury in critically ill patients with sepsis",
+  "journal": "Sci Rep",
+  "loc": "2021;11(1):20269",
+  "doi": "10.1038/s41598-021-99840-6"
+ },
+ "35930309": {
+  "authors": "Zhao X, Lu Y, Li S, et al",
+  "title": "Predicting renal function recovery and short-term reversibility among acute kidney injury patients in the ICU: comparison of machine learning methods and conventional regression",
+  "journal": "Ren Fail",
+  "loc": "2022;44(1):1326-1337",
+  "doi": "10.1080/0886022X.2022.2107542"
+ },
+ "36596836": {
+  "authors": "Johnson AEW, Bulgarelli L, Shen L, et al",
+  "title": "MIMIC-IV, a freely accessible electronic health record dataset",
+  "journal": "Sci Data",
+  "loc": "2023;10(1):1",
+  "doi": "10.1038/s41597-022-01899-x"
+ },
+ "37161365": {
+  "authors": "Haredasht FN, Vanhoutte L, Vens C, Pottel H, Viaene L, De Corte W",
+  "title": "Validated risk prediction models for outcomes of acute kidney injury: a systematic review",
+  "journal": "BMC Nephrol",
+  "loc": "2023;24(1):133",
+  "doi": "10.1186/s12882-023-03150-0"
+ },
+ "38626948": {
+  "authors": "Collins GS, Moons KGM, Dhiman P, et al",
+  "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+  "journal": "BMJ",
+  "loc": "2024;385:e078378",
+  "doi": "10.1136/bmj-2023-078378"
+ },
+ "39758155": {
+  "authors": "Lin Y, Shi T, Kong G",
+  "title": "Acute Kidney Injury Prognosis Prediction Using Machine Learning Methods: A Systematic Review",
+  "journal": "Kidney Med",
+  "loc": "2025;7(1):100936",
+  "doi": "10.1016/j.xkme.2024.100936"
+ },
+ "39780007": {
+  "authors": "Hollmann N, Müller S, Purucker L, et al",
+  "title": "Accurate predictions on small data with a tabular foundation model",
+  "journal": "Nature",
+  "loc": "2025;637(8045):319-326",
+  "doi": "10.1038/s41586-024-08328-6"
+ },
+ "40200699": {
+  "authors": "Jiang W, Zhang Y, Weng J, et al",
+  "title": "Explainable Machine Learning Model for Predicting Persistent Sepsis-Associated Acute Kidney Injury: Development and Validation Study",
+  "journal": "J Med Internet Res",
+  "loc": "2025;27:e62932",
+  "doi": "10.2196/62932"
+ }
+}

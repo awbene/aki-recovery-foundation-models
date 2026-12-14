@@ -1,0 +1,126 @@
+{
+ "22890468": {
+  "ref": "Khwaja A. KDIGO clinical practice guidelines for acute kidney injury. Nephron Clin Pract. 2012;120(4):c179-84. PMID: 22890468.",
+  "first": "Khwaja A"
+ },
+ "28239173": {
+  "ref": "Chawla LS, Bellomo R, Bihorac A, Goldstein SL, Siew ED, Bagshaw SM, et al.. Acute kidney disease and renal recovery: consensus report of the Acute Disease Quality Initiative (ADQI) 16 Workgroup. Nat Rev Nephrol. 2017;13(4):241-257. PMID: 28239173.",
+  "first": "Chawla LS"
+ },
+ "25568178": {
+  "ref": "Kellum JA, Sileanu FE, Murugan R, Lucko N, Shaw AD, Clermont G. Classifying AKI by Urine Output versus Serum Creatinine Level. J Am Soc Nephrol. 2015;26(9):2231-8. PMID: 25568178.",
+  "first": "Kellum JA"
+ },
+ "27635668": {
+  "ref": "Kellum JA, Sileanu FE, Bihorac A, Hoste EA, Chawla LS. Recovery after Acute Kidney Injury. Am J Respir Crit Care Med. 2017;195(6):784-791. PMID: 27635668.",
+  "first": "Kellum JA"
+ },
+ "36596836": {
+  "ref": "Johnson AEW, Bulgarelli L, Shen L, Gayles A, Shammout A, Horng S, et al.. MIMIC-IV, a freely accessible electronic health record dataset. Sci Data. 2023;10(1):1. PMID: 36596836.",
+  "first": "Johnson AEW"
+ },
+ "39780007": {
+  "ref": "Hollmann N, Müller S, Purucker L, Krishnakumar A, Körfer M, Hoo SB, et al.. Accurate predictions on small data with a tabular foundation model. Nature. 2025;637(8045):319-326. PMID: 39780007.",
+  "first": "Hollmann N"
+ },
+ "38626948": {
+  "ref": "Collins GS, Moons KGM, Dhiman P, Riley RD, Beam AL, Van Calster B, et al.. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378. PMID: 38626948.",
+  "first": "Collins GS"
+ },
+ "32188600": {
+  "ref": "Riley RD, Ensor J, Snell KIE, Harrell FE Jr, Martin GP, Reitsma JB, et al.. Calculating the sample size required for developing a clinical prediction model. BMJ. 2020;368:m441. PMID: 32188600.",
+  "first": "Riley RD"
+ },
+ "31842878": {
+  "ref": "Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. BMC Med. 2019;17(1):230. PMID: 31842878.",
+  "first": "Van Calster B"
+ },
+ "17099194": {
+  "ref": "Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models. Med Decis Making. 2006;26(6):565-74. PMID: 17099194.",
+  "first": "Vickers AJ"
+ },
+ "11470385": {
+  "ref": "Steyerberg EW, Harrell FE Jr, Borsboom GJ, Eijkemans MJ, Vergouwe Y, Habbema JD. Internal validation of predictive models: efficiency of some procedures for logistic regression analysis. J Clin Epidemiol. 2001;54(8):774-81. PMID: 11470385.",
+  "first": "Steyerberg EW"
+ },
+ "34554658": {
+  "ref": "Inker LA, Eneanya ND, Coresh J, Tighiouart H, Wang D, Sang Y, et al.. New Creatinine- and Cystatin C-Based Equations to Estimate GFR without Race. N Engl J Med. 2021;385(19):1737-1749. PMID: 34554658.",
+  "first": "Inker LA"
+ },
+ "24053972": {
+  "ref": "Chawla LS, Davison DL, Brasha-Mitchell E, Koyner JL, Arthur JM, Shaw AD, et al.. Development and standardization of a furosemide stress test to predict the severity of acute kidney injury. Crit Care. 2013;17(5):R207. PMID: 24053972.",
+  "first": "Chawla LS"
+ },
+ "34260843": {
+  "ref": "Finlayson SG, Subbaswamy A, Singh K, Bowers J, Kupke A, Zittrain J, et al.. The Clinician and Dataset Shift in Artificial Intelligence. N Engl J Med. 2021;385(3):283-286. PMID: 34260843.",
+  "first": "Finlayson SG"
+ },
+ "37161365": {
+  "ref": "Haredasht FN, Vanhoutte L, Vens C, Pottel H, Viaene L, De Corte W. Validated risk prediction models for outcomes of acute kidney injury: a systematic review. BMC Nephrol. 2023;24(1):133. PMID: 37161365.",
+  "first": "Haredasht FN"
+ },
+ "39758155": {
+  "ref": "Lin Y, Shi T, Kong G. Acute Kidney Injury Prognosis Prediction Using Machine Learning Methods: A Systematic Review. Kidney Med. 2025;7(1):100936. PMID: 39758155.",
+  "first": "Lin Y"
+ },
+ "32280422": {
+  "ref": "Patel A, Nguyen P. Acute Kidney Injury in Cardiogenic Shock. Methodist Debakey Cardiovasc J. 2020;16(1):68. PMID: 32280422.",
+  "first": "Patel A"
+ },
+ "22179533": {
+  "ref": "Fox CS, Muntner P, Chen AY, Alexander KP, Roe MT, Wiviott SD. Short-term outcomes of acute myocardial infarction in patients with acute kidney injury: a report from the national cardiovascular data registry. Circulation. 2012;125(3):497-504. PMID: 22179533.",
+  "first": "Fox CS"
+ },
+ "24456715": {
+  "ref": "Tsai TT, Patel UD, Chang TI, Kennedy KF, Masoudi FA, Matheny ME, et al.. Contemporary incidence, predictors, and outcomes of acute kidney injury in patients undergoing percutaneous coronary interventions: insights from the NCDR Cath-PCI registry. JACC Cardiovasc Interv. 2014;7(1):1-9. PMID: 24456715.",
+  "first": "Tsai TT"
+ },
+ "16086939": {
+  "ref": "Goldberg A, Hammerman H, Petcherski S, Zdorovyak A, Yalonetsky S, Kapeliovich M, et al.. Inhospital and 1-year mortality of patients who develop worsening renal function following acute ST-elevation myocardial infarction. Am Heart J. 2005;150(2):330-7. PMID: 16086939.",
+  "first": "Goldberg A"
+ },
+ "19657321": {
+  "ref": "Goldberg A, Kogan E, Hammerman H, Markiewicz W, Aronson D. The impact of transient and persistent acute kidney injury on long-term outcomes after acute myocardial infarction. Kidney Int. 2009;76(8):900-6. PMID: 19657321.",
+  "first": "Goldberg A"
+ },
+ "25655065": {
+  "ref": "Koyner JL, Davison DL, Brasha-Mitchell E, Chalikonda DM, Arthur JM, Shaw AD, et al.. Furosemide Stress Test and Biomarkers for the Prediction of AKI Severity. J Am Soc Nephrol. 2015;26(8):2023-31. PMID: 25655065.",
+  "first": "Koyner JL"
+ },
+ "19170020": {
+  "ref": "Lydersen S, Fagerland MW, Laake P. Recommended tests for association in 2 x 2 tables. Stat Med. 2009;28(7):1159-75. PMID: 19170020.",
+  "first": "Lydersen S"
+ },
+ "30204154": {
+  "ref": "Pollard TJ, Johnson AEW, Raffa JD, Celi LA, Mark RG, Badawi O. The eICU Collaborative Research Database, a freely available multi-center database for critical care research. Sci Data. 2018;5:180178. PMID: 30204154.",
+  "first": "Pollard TJ"
+ },
+ "26162677": {
+  "ref": "Hoste EA, Bagshaw SM, Bellomo R, Cely CM, Colman R, Cruz DN, et al. Epidemiology of acute kidney injury in critically ill patients: the multinational AKI-EPI study. Intensive Care Med. 2015;41(8):1411-23. PMID: 26162677.",
+  "first": "Hoste EA"
+ },
+ "34267223": {
+  "ref": "Kellum JA, Romagnani P, Ashuntantang G, Ronco C, Zarbock A, Anders HJ. Acute kidney injury. Nat Rev Dis Primers. 2021;7(1):52. PMID: 34267223.",
+  "first": "Kellum JA"
+ },
+ "32025755": {
+  "ref": "Hoste E, Bihorac A, Al-Khafaji A, Ortega LM, Ostermann M, Haase M, et al. Identification and validation of biomarkers of persistent acute kidney injury: the RUBY study. Intensive Care Med. 2020;46(5):943-953. PMID: 32025755.",
+  "first": "Hoste E"
+ },
+ "35930309": {
+  "ref": "Zhao X, Lu Y, Li S, Guo F, Xue H, Jiang L, et al. Predicting renal function recovery and short-term reversibility among acute kidney injury patients in the ICU: comparison of machine learning methods and conventional regression. Ren Fail. 2022;44(1):1326-1337. PMID: 35930309.",
+  "first": "Zhao X"
+ },
+ "34642418": {
+  "ref": "Luo XQ, Yan P, Zhang NY, Luo B, Wang M, Deng YH, et al. Machine learning for early discrimination between transient and persistent acute kidney injury in critically ill patients with sepsis. Sci Rep. 2021;11(1):20269. PMID: 34642418.",
+  "first": "Luo XQ"
+ },
+ "40200699": {
+  "ref": "Jiang W, Zhang Y, Weng J, Song L, Liu S, Li X, et al. Explainable Machine Learning Model for Predicting Persistent Sepsis-Associated Acute Kidney Injury: Development and Validation Study. J Med Internet Res. 2025;27:e62932. PMID: 40200699.",
+  "first": "Jiang W"
+ },
+ "33283904": {
+  "ref": "Riley RD, Van Calster B, Collins GS. A note on estimating the Cox-Snell R2 from a reported C statistic (AUROC) to inform sample size calculations for developing a prediction model with a binary outcome. Stat Med. 2021;40(4):859-864. PMID: 33283904.",
+  "first": "Riley RD"
+ }
+}
