@@ -345,8 +345,7 @@ P_("Urine output is measured hourly in the ICU, and oliguria carries prognostic 
    "tabular data.[[tabpfn,mitra]] Whether these models improve the prediction of kidney recovery has not been studied.")
 P_("We therefore asked, in critically ill adults whose AKI persisted 48 hours after onset, whether (1) features of the "
    "hourly urine-output trajectory, (2) zero-shot forecasts of urine output and creatinine by t0-alpha and (3) tabular "
-   "foundation models improve the prediction of kidney recovery at day 7 beyond a creatinine-based reference model. "
-   "A companion analysis, in preparation, applies the same design to patients with acute myocardial infarction.")
+   "foundation models improve the prediction of kidney recovery at day 7 beyond a creatinine-based reference model.")
 
 # ---- methods ----------------------------------------------------------------------------------------------------------
 h1("Methods")
@@ -361,10 +360,9 @@ P_("This retrospective landmark prognostic study used MIMIC-IV version 3.1, whic
    "consent was not required. All data were processed locally. The research questions, models and comparisons were "
    "planned in the study proposal before the analysis, but the protocol was not registered. Patients and the public "
    "were not involved in the design or conduct of this study.")
-P_("The cohort overlaps with that of our companion analysis of AKI after myocardial infarction (Marahrens B, et "
-   f"al., unpublished data): {th(asm['overlap_with_mi_cohort'])} patients of the present cohort are also included "
-   "there. Both "
-   "analyses used the same predictors, models and code; the present study addresses the general ICU population.")
+P_("The cohorts, landmark and stored t0-alpha forecasts are shared with a separate methodological study of "
+   "forecast post-processing (Marahrens B, et al., manuscript in preparation), which uses the reference model and the "
+   "TabPFN classifier of the present study as comparators but does not report the comparisons made here.")
 h2("Study population")
 P_("We included adults (≥18 years) with an ICU stay, regardless of admission diagnosis. We excluded patients with "
    "kidney failure, chronic dialysis or a kidney transplant; nephrostomy or bladder irrigation; and missing or "
