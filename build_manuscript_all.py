@@ -631,8 +631,7 @@ P_("In conclusion, creatinine-based kidney recovery after persistent AKI in crit
 cur[0] = None
 
 h1("Disclosures")
-para("All authors declare no competing interests. [To be confirmed by all authors; complete the ICMJE/ASN disclosure "
-     "forms in the submission system]")
+para("All authors declare no competing interests.")
 h1("Funding")
 para("This work received no funding.")
 h1("Acknowledgments")
@@ -650,9 +649,11 @@ para(("MIMIC-IV and eICU are" if HAS_EXT else "MIMIC-IV is") + " available to cr
      "patient-level data cannot be shared under the PhysioNet data use agreement. Model licences: t0-alpha and Mitra, "
      "Apache 2.0; TabPFN code, Apache 2.0; TabPFN 2.5 weights, non-commercial licence (tabpfn-2.5-license-v1.1).")
 h1("Use of Artificial Intelligence")
-para("An AI assistant (Claude, Anthropic) was used to write analysis code and draft the manuscript under the authors' "
-     "direction; no patient data were shared with the assistant. The authors checked all code, results and text and "
-     "take full responsibility for the content. [Wording to be confirmed according to journal policy]")
+para("During the preparation of this work the authors used Claude (Anthropic), through the Claude Code agent, to write "
+     "and run analysis code under the authors' instructions, to search and format references, and to draft and edit the "
+     "manuscript text. All data remained on local computers; only aggregate results were processed by the tool. After "
+     "using this tool, the authors checked the code, the results and every reference, reviewed and edited the content "
+     "as needed, and take full responsibility for the content of the published article.")
 h1("Supplementary Material")
 para("Supplementary File (Word). Supplementary Methods, Supplementary Tables S1–S10 (paired comparisons, AKI-type "
      "subgroups, forecast accuracy, outcome categories, performance by sex, ethnicity and baseline, missing data, "

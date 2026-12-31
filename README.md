@@ -18,8 +18,7 @@ Analysis code for the manuscript "Urine Output and Foundation Models for Predict
    (day-7 creatinine) and secondary (composite) endpoints, eICU external validation and sensitivity analyses.
 3. `05_descriptives.py` (`DATA_TAG=_all OUTCOME=cr7`), `08_sample_size.py`,
    `07_figure2.py` (`SUFFIX_RUN=_all_cr7 DCA=nonrecovery`).
-4. `build_manuscript_all.py`, `build_supplement_all.py` and `build_submission_k360.py` write the Word files
-   (Kidney360 format) and the submission package.
+4. `build_manuscript_all.py` and `build_supplement_all.py` write the manuscript and supplement (Kidney360 format).
 
 Scripts print aggregate results only.
 
