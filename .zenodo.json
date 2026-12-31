@@ -1,0 +1,40 @@
+{
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "acute kidney injury",
+    "intensive care",
+    "MIMIC-IV",
+    "eICU",
+    "foundation models",
+    "urine output",
+    "kidney recovery",
+    "prediction model",
+    "TabPFN"
+  ],
+  "title": "Hourly urine output and foundation models for predicting kidney recovery after acute kidney injury: analysis code",
+  "description": "Analysis code for the manuscript \"Hourly Urine Output and Foundation Models for Predicting Kidney Recovery after Acute Kidney Injury in Critically Ill Adults: A Landmark Cohort Study\" (MIMIC-IV development, eICU-CRD external validation). No patient data are included; MIMIC-IV and eICU-CRD are available from PhysioNet under their data use agreements.",
+  "creators": [
+    {
+      "name": "Marahrens, Benedikt",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+    },
+    {
+      "name": "Zeiß, Noa",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+    },
+    {
+      "name": "Ritter, Oliver",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+    },
+    {
+      "name": "Patschan, Daniel",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+    },
+    {
+      "name": "Erfurt, Stefan",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+    }
+  ]
+}
