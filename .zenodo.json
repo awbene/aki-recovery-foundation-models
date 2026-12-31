@@ -17,24 +17,24 @@
   "description": "Analysis code for the manuscript \"Hourly Urine Output and Foundation Models for Predicting Kidney Recovery after Acute Kidney Injury in Critically Ill Adults: A Landmark Cohort Study\" (MIMIC-IV development, eICU-CRD external validation). No patient data are included; MIMIC-IV and eICU-CRD are available from PhysioNet under their data use agreements.",
   "creators": [
     {
-      "name": "Marahrens, Benedikt",
-      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+      "name": "Erfurt, Stefan",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
     },
     {
       "name": "Zeiß, Noa",
-      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
     },
     {
       "name": "Ritter, Oliver",
-      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
     },
     {
       "name": "Patschan, Daniel",
-      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
     },
     {
-      "name": "Erfurt, Stefan",
-      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Neuruppin, Germany"
+      "name": "Marahrens, Benedikt",
+      "affiliation": "University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany; Brandenburg Medical School Theodor Fontane, Brandenburg, Germany"
     }
   ]
 }

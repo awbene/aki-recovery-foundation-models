@@ -266,10 +266,10 @@ para(f"**{TITLE}**", size=16, align=CEN)
 para("")
 para("Running title: Predicting kidney recovery after AKI in the ICU", size=11, align=CEN)
 para("")
-para("Benedikt Marahrens^1,2^, Noa Zeiß^1,2^, Oliver Ritter^1,2^, Daniel Patschan^1,2^, Stefan Erfurt^1,2^", align=CEN)
+para("Stefan Erfurt^1,2^, Noa Zeiß^1,2^, Oliver Ritter^1,2^, Daniel Patschan^1,2^, Benedikt Marahrens^1,2^", align=CEN)
 para("^1^University Hospital Brandenburg an der Havel, Internal Medicine 1, Brandenburg an der Havel, Germany", size=11,
      space_after=0)
-para("^2^Brandenburg Medical School Theodor Fontane, Neuruppin, Germany", size=11)
+para("^2^Brandenburg Medical School Theodor Fontane, Brandenburg, Germany", size=11)
 para("")
 para("**Correspondence:** Dr. med. Benedikt Marahrens, M. Sc., University Hospital Brandenburg an der Havel, Internal "
      "Medicine 1, Hochstr. 29, 14770 Brandenburg, Germany. Telephone: 0049 3381 41 1521; fax: 0049 3381 41 1509; "
