@@ -637,7 +637,7 @@ para("This work received no funding.")
 h1("Acknowledgments")
 para("None.")
 h1("Author Contributions")
-para("[Draft in CRediT format — please confirm each author's roles] Conceptualization: B. Marahrens, S. Erfurt; "
+para("Conceptualization: B. Marahrens, S. Erfurt; "
      "Data curation: B. Marahrens; Formal analysis: B. Marahrens; Methodology: B. Marahrens, N. Zeiß; Software: "
      "B. Marahrens; Validation: N. Zeiß; Supervision: O. Ritter, D. Patschan, S. Erfurt; Writing – original draft: "
      "B. Marahrens, N. Zeiß, S. Erfurt; Writing – review & editing: B. Marahrens, N. Zeiß, O. Ritter, D. Patschan, S. Erfurt.")
