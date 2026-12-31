@@ -25,4 +25,4 @@ Acute Kidney Injury in Critically Ill Adults: A Landmark Cohort Study".
 Scripts print aggregate results only.
 
 ## Licence and citation
-[Licence to be chosen by the authors, e.g. MIT]. Archived on Zenodo: DOI [to be added].
+The code is released under the MIT License (see `LICENSE`). This licence covers the code in this repository only, not the data or the model weights: MIMIC-IV and eICU-CRD remain under their PhysioNet data use agreements, and the model weights under their own licences (TabPFN 2.5: non-commercial licence). Archived on Zenodo: DOI [to be added].

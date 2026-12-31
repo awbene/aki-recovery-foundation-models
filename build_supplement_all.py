@@ -206,7 +206,7 @@ D.para("Run order: 00_build_reprodicu.py; run_eicu.sh (reprodICU build for eICU)
 
 def anon(t):
     t = re.sub(r"~/miniconda3/envs/\w+/bin/python", "python", t)
-    return re.sub(r"~/\s\"']+", "~", t)
+    return re.sub(r"/home/[^/\s\"']+", "~", t)
 
 
 for f in ["00_build_reprodicu.py", "01_build_cohort.py", "02_t0_forecast.py", "03_models.py",
