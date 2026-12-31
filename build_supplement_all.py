@@ -21,8 +21,7 @@ fp = lambda p: "<0.001" if p < 0.001 else f"{p:.3f}"  # noqa: E731
 
 D = Doc(body_pt=11)
 D.para("**Supplementary File: Statistical Analysis Code and Supplementary Material**", size=16)
-D.para("Hourly Urine Output and Foundation Models for Predicting Kidney Recovery after Acute Kidney Injury in "
-       "Critically Ill Adults: A Landmark Cohort Study", size=12)
+D.para("Urine Output and Foundation Models for Predicting Recovery from Acute Kidney Injury: A Cohort Study", size=12)
 D.para(f"Version of {datetime.date.today():%d %B %Y}.", size=10)
 
 D.h1("Supplementary Methods")
@@ -34,6 +33,16 @@ D.para("Exclusions by code: kidney failure, chronic dialysis or kidney transplan
        "epinephrine, vasopressin, dopamine, phenylephrine, angiotensin II; inotropes dobutamine, milrinone. Net fluid "
        "balance per record: all intake minus all output items (the reprodICU column 'Fluid balance' is a running total "
        "and was not used). Laboratory values: last value in the 24 hours before the landmark.")
+D.para("Hourly urine output: each recorded volume was spread over the interval since the previous record (at most "
+       "six hours) and divided by admission weight; hours without a record were missing and could not contribute to an "
+       "oliguria criterion. KDIGO urine criteria: <0.5 ml/kg/h for at least 6 hours (stage 1) or 12 hours (stage 2), "
+       "and <0.3 ml/kg/h for at least 24 hours or anuria for at least 12 hours (stage 3). Temporal split: MIMIC-IV "
+       "shifts dates and reports the admission period only as three-year anchor-year groups; reprodICU derives an "
+       "approximate admission year from the midpoint of the group, so the split at 2016/2017 is approximate near its "
+       "boundary. Paired comparisons: two-sided P values are twice the smaller proportion of paired bootstrap "
+       "differences on either side of zero. Differences between periods: the lower net fluid balance before the "
+       "landmark in the test period came from documented intravenous intake, with similar urine output, which suggests "
+       "a change in charting rather than in fluid therapy.")
 D.para("Primary endpoint (creatinine-based recovery at a fixed day 7, t0 + 168 hours): alive at day 7, no kidney "
        "replacement therapy (KRT) after the landmark and last creatinine between the landmark and day 7 below 1.5 times "
        "baseline. Creatinine came from the ICU time series and from all MIMIC-IV hospital laboratory measurements "

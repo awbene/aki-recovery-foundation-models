@@ -89,29 +89,39 @@ def _pages(pg):
 
 
 def ama(r, pmid):
-    """AMA style (Kidney360): authors (first 3 + et al if >6). Title. Journal (italic). Year;Vol(Issue):pages. doi. PMID."""
+    """AMA style (Kidney360): authors (first 3 + et al if >6). Title. Journal (italic). Year;Vol(Issue):pages. doi.
+    PMIDs are checked when the references are fetched but not printed (not part of AMA style)."""
     loc = r["loc"]
     if ":" in loc:
         head, pg = loc.rsplit(":", 1)
         loc = f"{head}:{_pages(pg)}"
-    title = r["title"].replace("R(2)", "R²")
-    return (f"{r['authors']}. {title}. _{r['journal']}_. {loc}." + (f" doi:{r['doi']}" if r["doi"] else "")
-            + f" PMID: {pmid}")
+    title = TFIX.get(pmid, r["title"]).replace("R(2)", "R²")
+    return f"{r['authors']}. {title}. _{r['journal']}_. {loc}." + (f" doi:{r['doi']}" if r["doi"] else "")
 
 
+# AMA: article titles in sentence case (PubMed keeps the journal's capitalisation)
+TFIX = {
+    "27635668": "Recovery after acute kidney injury",
+    "39758155": "Acute kidney injury prognosis prediction using machine learning methods: a systematic review",
+    "25568178": "Classifying AKI by urine output versus serum creatinine level",
+    "25655065": "Furosemide stress test and biomarkers for the prediction of AKI severity",
+    "34554658": "New creatinine- and cystatin C-based equations to estimate GFR without race",
+    "40200699": "Explainable machine learning model for predicting persistent sepsis-associated acute kidney injury: "
+                "development and validation study",
+    "34260843": "The clinician and dataset shift in artificial intelligence",
+}
 pm = {k: ama(v, k) for k, v in json.load(open(HERE / "refs" / "ama_refs.json")).items()}
 REFS = {
     "hoste": pm["26162677"], "kellum_rev": pm["34267223"], "kdigo": pm["22890468"], "adqi": pm["28239173"],
     "kellum_rec": pm["27635668"], "kellum_uo": pm["25568178"], "fst": pm["24053972"], "koyner": pm["25655065"],
     "haredasht": pm["37161365"], "lin": pm["39758155"], "tabpfn": pm["39780007"],
     "mitra": "Zhang X, Maddix DC, Yin J, et al. Mitra: mixed synthetic priors for enhancing tabular foundation models. "
-             "_arXiv_. Preprint posted online 2025. arXiv:2510.21204 [Not indexed in PubMed; verified on arXiv]",
+             "_arXiv_. Preprint posted online October 24, 2025. doi:10.48550/arXiv.2510.21204",
     "t0": "Meyer L, Sole C, Xiang H, et al. t0: a time-series foundation model for forecasting with context. _arXiv_. "
-          "Preprint posted online 2026. arXiv:2609.24559 [Not indexed in PubMed; verified on arXiv]",
+          "Preprint posted online September 21, 2026. doi:10.48550/arXiv.2609.24559",
     "mimic4": pm["36596836"], "eicu": pm["30204154"],
-    "reprodicu": "CUB-CORR. reprodICU: harmonisation of international intensive care databases. GitHub. Commit "
-                 "1dfb0c2. Accessed December 7, 2026. https://github.com/CUB-CORR/reprodICU [Software; no "
-                 "peer-reviewed publication identified]",
+    "reprodicu": "CUB-CORR. reprodICU: harmonisation of international intensive care databases. Commit 1dfb0c2. "
+                 "GitHub. Accessed December 7, 2026. https://github.com/CUB-CORR/reprodICU",
     "tripod": pm["38626948"], "riley": pm["32188600"], "riley_c": pm["33283904"], "inker": pm["34554658"],
     "steyerberg": pm["11470385"], "calster": pm["31842878"], "vickers": pm["17099194"],
     "finlayson": pm["34260843"], "ruby": pm["32025755"], "zhao": pm["35930309"], "luo": pm["34642418"],
@@ -257,8 +267,7 @@ def P_(text, **kw):
 
 
 # ---- title page -------------------------------------------------------------------------------------------------------
-TITLE = ("Hourly Urine Output and Foundation Models for Predicting Kidney Recovery after Acute Kidney Injury in "
-         "Critically Ill Adults: A Landmark Cohort Study")
+TITLE = "Urine Output and Foundation Models for Predicting Recovery from Acute Kidney Injury: A Cohort Study"
 CEN = WD_ALIGN_PARAGRAPH.CENTER
 for _ in range(2):
     para("")
@@ -282,11 +291,11 @@ h1("Abstract")
 cur[0] = "abstract"
 P_("**Background:** Many critically ill patients with acute kidney injury (AKI) do not recover within a week. Whether "
    "hourly urine-output trajectories and foundation models improve early prediction of recovery is unknown.")
-P_("**Methods:** In MIMIC-IV, we included adults whose AKI persisted 48 hours after onset in the ICU (landmark). The "
+P_("**Methods:** We included MIMIC-IV adults whose ICU-onset AKI persisted 48 hours (landmark). The "
    "primary outcome was creatinine-based recovery at day 7: alive, free of kidney replacement therapy and last "
-   "creatinine <1.5 times baseline, using ICU and ward values. We compared a reference logistic regression with models "
+   "creatinine <1.5 times baseline. We compared a reference logistic regression with models "
    "adding urine features or zero-shot forecasts of the time-series foundation model t0-alpha, XGBoost, and the "
-   "tabular foundation models TabPFN and Mitra. Models were developed on admissions up to 2016 and tested on later "
+   "tabular foundation models TabPFN and Mitra. Models were developed on admissions to 2016 and tested on later "
    "admissions" + (" and in the multicentre eICU database." if HAS_EXT else "."))
 P_(f"**Results:** Of {th(N)} patients, {th(n_rec)} ({pc(n_rec / N)}) recovered. In the test set (n = {th(nt)}), the "
    f"reference model reached an area under the ROC curve (AUROC) of {perf.loc['M1'].test_auroc:.2f}, urine features "
@@ -332,14 +341,12 @@ cur[0] = "main"
 P_("Acute kidney injury (AKI) affects more than half of patients in intensive care units (ICUs) and is associated "
    "with higher mortality, longer stays and later chronic kidney disease.[[hoste,kellum_rev]] Its course varies "
    "widely: some patients recover within days, others progress to acute kidney disease or need kidney replacement "
-   "therapy (KRT).[[adqi,kellum_rec]] The Acute Disease Quality Initiative distinguishes rapid reversal, persistent "
-   "AKI and acute kidney disease, in which kidney dysfunction lasts beyond seven days.[[adqi]] Recognising early which "
+   "therapy (KRT).[[adqi,kellum_rec]] Recognising early which "
    "patients will not recover could support decisions on nephrology referral, drug dosing, avoidance of nephrotoxins "
    "and follow-up after discharge. Published prognostic models for AKI outcomes, however, show moderate "
    "discrimination and are rarely validated externally.[[haredasht,lin]]")
 P_("Urine output is measured hourly in the ICU, and oliguria carries prognostic information beyond serum "
-   "creatinine.[[kellum_uo]] The urinary response to furosemide predicts progression of AKI.[[fst,koyner]] Most "
-   "prediction models condense these dense trajectories into a few summary numbers. Foundation models offer new "
+   "creatinine.[[kellum_uo]] The urinary response to furosemide predicts progression of AKI.[[fst,koyner]] Foundation models offer new "
    "options: time-series foundation models such as t0-alpha produce probabilistic forecasts for unseen series without "
    "task-specific training,[[t0]] and tabular foundation models such as TabPFN and Mitra learn in context from "
    "tabular data.[[tabpfn,mitra]] Whether these models improve the prediction of kidney recovery has not been studied.")
@@ -356,23 +363,23 @@ P_("This retrospective landmark prognostic study used MIMIC-IV version 3.1, whic
    "statement.[[tripod]] "
    + ("External validation used the multicentre eICU Collaborative Research Database (US hospitals, 2014–2015), "
       "processed with the same pipeline.[[eicu]] " if HAS_EXT else "")
-   + "Use of these de-identified public databases is covered by the approvals of the data provider; individual "
-   "consent was not required. All data were processed locally. The research questions, models and comparisons were "
-   "planned in the study proposal before the analysis, but the protocol was not registered. Patients and the public "
-   "were not involved in the design or conduct of this study.")
-P_("The cohorts, landmark and stored t0-alpha forecasts are shared with a separate methodological study of "
-   "forecast post-processing (Marahrens B, et al., manuscript in preparation), which uses the reference model and the "
-   "TabPFN classifier of the present study as comparators but does not report the comparisons made here.")
+   + "The research questions, models and comparisons were planned before the analysis, but the protocol was not "
+   "registered. Patients and the public were not involved. The cohorts and stored t0-alpha forecasts are shared with a "
+   "methodological study of forecast post-processing (manuscript in preparation) that uses two of our models as "
+   "comparators but does not report the comparisons made here.")
+h2("Ethics statement")
+P_("MIMIC-IV" + (" and eICU were" if HAS_EXT else " was") + " approved by the institutional review boards of the "
+   "contributing institutions, which waived informed consent for the de-identified data. Because only de-identified "
+   "public data were analysed, no additional approval by a local ethics committee was required. The study followed "
+   "the Declaration of Helsinki.")
 h2("Study population")
 P_("We included adults (≥18 years) with an ICU stay, regardless of admission diagnosis. We excluded patients with "
    "kidney failure, chronic dialysis or a kidney transplant; nephrostomy or bladder irrigation; and missing or "
    "implausible weight (<30 or >300 kg). Only the first ICU stay with AKI of each patient was used.")
 h2("AKI onset, baseline creatinine and landmark")
 P_("AKI was defined by KDIGO creatinine and urine-output criteria.[[kdigo]] Hourly urine output (ml/kg/h) was derived "
-   "by spreading each recorded volume over the interval since the previous record (at most six hours) and dividing by "
-   "admission weight. Hours without a record were treated as missing and could not contribute to an oliguria "
-   "criterion. The urine criteria were <0.5 ml/kg/h for ≥6 hours (stage 1), ≥12 hours (stage 2), and <0.3 ml/kg/h for "
-   "≥24 hours or anuria for ≥12 hours (stage 3). Baseline creatinine was the lowest value 7–365 days before hospital "
+   "from recorded volumes and admission weight; hours without a record were missing and could not contribute to an "
+   "oliguria criterion (Supplementary Methods). Baseline creatinine was the lowest value 7–365 days before hospital "
    "admission; otherwise the lowest value from hospital admission to AKI onset. AKI onset (t0) was the first time in "
    "the ICU at which a creatinine criterion (increase ≥0.3 mg/dl within 48 hours or ≥1.5 times baseline) or a urine "
    "criterion was met. The prediction time (landmark, L) was 48 hours after t0. Patients were eligible if AKI "
@@ -401,52 +408,45 @@ P_("The reference logistic regression (M1) contained KDIGO stage at L, log creat
    "oliguria and anuria hours, diuretic dose and response, vasopressor and inotrope hours, fluid balance, mean "
    "arterial pressure and laboratory values at L. Missing predictor values were imputed with development-set medians "
    "for logistic regression; the other models handle missing values natively.")
-P_("t0-alpha (about 102 million parameters; Apache 2.0 licence) was used zero-shot.[[t0]] The hourly context from "
+P_("t0-alpha was used zero-shot.[[t0]] The hourly context from "
    "t0 − 24 hours to L contained urine output and creatinine as forecast targets and diuretic, vasopressor and "
    "inotrope exposure, net fluid balance and mean arterial pressure as covariates, with their future values set to "
    "missing. From the quantile forecasts we derived the probability that creatinine at day 7 would be <1.5 times "
    "baseline, the mean probability that hourly urine output would exceed 0.5 ml/kg/h in the last 24 hours and the log "
    "forecast creatinine ratio (added to M1 in M3, to M2 in M4, to TabPFN in M7 and to Mitra in M10). For the primary "
    "endpoint, the zero-shot score (M8) was the forecast probability of creatinine <1.5 times baseline, without fitted "
-   "parameters. For the composite endpoint, M8 was the product of the creatinine and urine probabilities. The product "
-   "assumes that the two forecasts are independent, which they are not, because both reflect kidney function; it is "
-   "therefore a ranking score, not a probability, and was evaluated by discrimination only. XGBoost (M5) was tuned by "
+   "parameters. For the composite endpoint, M8 was the product of the creatinine and urine probabilities; because "
+   "both reflect kidney function, the product is a ranking score, not a probability, and was evaluated by "
+   "discrimination only. XGBoost (M5) was tuned by "
    "five-fold cross-validation; TabPFN 2.5 (M6, M7)[[tabpfn]] and Mitra 1.1 (M9, M10)[[mitra]] were used with "
    "default settings and without fine-tuning.")
 h2("Validation and statistical analysis")
-P_("Data were split temporally. MIMIC-IV shifts dates and reports the admission period only as three-year anchor-year "
-   "groups; reprodICU derives an approximate admission year from the midpoint of this group, so the split is "
-   f"approximate near its boundary. Admissions up to 2016 formed the development set (n = {th(nd)}; {th(ed)} "
-   f"recoveries) and later admissions the test set (n = {th(nt)}; {th(et)} recoveries).")
+P_(f"Admissions up to 2016 formed the development set (n = {th(nd)}; {th(ed)} recoveries) and later admissions the "
+   f"test set (n = {th(nt)}; {th(et)} recoveries); admission years are approximate because MIMIC-IV reports only "
+   "three-year anchor-year groups (Supplementary Methods).")
 if ss:
-    P_(f"We assessed the sample size with the criteria of Riley et al.[[riley]] Assuming a C statistic of "
-       f"{ss['anticipated_c']:.2f} (Cox-Snell R² {ss['anticipated_r2cs']:.3f}, derived as described by Riley et "
-       f"al.[[riley_c]]) and an outcome proportion of {ss['outcome_proportion']:.2f}, the reference model (5 parameters) "
-       f"required {th(ss['reference_LR']['n_required'])} patients, the largest logistic model "
-       f"({ss['largest_LR']['parameters']} parameters) {th(ss['largest_LR']['n_required'])} and a model with all "
-       f"{ss['full_tabular_set']['parameters']} tabular predictors {th(ss['full_tabular_set']['n_required'])}; the "
-       f"development set contained {th(ss['n_dev_available'])} patients.")
+    ok_ss = ss["n_dev_available"] >= ss["full_tabular_set"]["n_required"]
+    P_(f"By the criteria of Riley et al.,[[riley,riley_c]] a model with all {ss['full_tabular_set']['parameters']} "
+       f"tabular predictors required {th(ss['full_tabular_set']['n_required'])} patients; the development set "
+       f"{'exceeded' if ok_ss else 'did not reach'} this (Supplementary Table S10).")
 P_(f"Repeated cross-validation (10 times five-fold) of the development set was the primary internal validation for all "
    f"models. For the logistic models, we also report Harrell's bootstrap optimism correction ({summ['n_boot']} "
-   "replicates).[[steyerberg]] We did not apply it to the tabular foundation models, because in-context learners "
-   "that see duplicated rows of a bootstrap sample can recall them, which invalidates the optimism estimate. In the "
+   "replicates);[[steyerberg]] it is not valid for in-context learners, which can recall duplicated bootstrap rows. In the "
    "test set we report the AUROC with percentile bootstrap 95% confidence intervals (2,000 replicates), the area under "
    "the precision-recall curve, the Brier score and scaled Brier score, calibration intercept and slope[[calster]] "
    "and decision curves.[[vickers]] The intended use is to identify, at 48 hours, patients at high risk of "
    "non-recovery for nephrology consultation, closer monitoring and follow-up after discharge. Decision curves "
    "therefore show net benefit for non-recovery; we considered risk thresholds of 10–50% clinically plausible for "
-   "these low-risk actions. Planned paired comparisons used the paired bootstrap; two-sided P values are twice the "
-   "smaller proportion of bootstrap differences on either side of zero. We report performance by sex, ethnicity and "
+   "these low-risk actions. Planned comparisons used paired bootstrap tests. We report performance by sex, ethnicity and "
    "type of baseline creatinine, the logistic regression equations and missing data per predictor (Supplementary "
    "Material). Continuous variables were assessed by visual inspection of histograms and, being mostly skewed, are "
    "summarised as median (interquartile range); Table 1 is descriptive and has no P values. P < 0.05 (two-sided) was "
    "considered significant. We also measured the accuracy of the t0-alpha forecasts after L against a persistence "
    "forecast."
    + (" For external validation, all models were refitted on all MIMIC-IV patients with the same settings and applied "
-      "unchanged to eICU patients selected with the same criteria. eICU provides no pre-admission creatinine and no "
-      "ward laboratory values, so the baseline was the lowest value from hospital admission to AKI onset and "
-      "creatinine was assessed up to ICU discharge; deaths after hospital discharge are not recorded. KRT was "
-      "identified from charted treatment entries. Hospital-level AUROCs (hospitals with ≥5 patients with and without "
+      "unchanged to eICU patients selected with the same criteria. Because eICU lacks pre-admission and ward values, "
+      "baseline was the lowest in-hospital value before AKI onset and outcomes were assessed up to ICU discharge "
+      "(Supplementary Methods). Hospital-level AUROCs (hospitals with ≥5 patients with and without "
       "recovery) were summarised with a DerSimonian-Laird random-effects model on the logit scale, with a 95% "
       "prediction interval." if HAS_EXT else ""))
 
@@ -461,16 +461,13 @@ P_(f"Of {th(F('after excluding missing ICU'))} eligible ICU stays, {th(F('first 
    f"ICU and {th(F('not at risk at landmark: recovered'))} had recovered; {th(F('at risk'))} had persistent AKI. We "
    f"excluded {th(excl_irr)} patients with bladder irrigation or nephrostomy output and {th(excl_cov)} with <80% "
    f"urine-output coverage, leaving {th(n_elig)}. The primary endpoint could be assessed in {th(N)} "
-   f"({pc(N / n_elig)}); the {th(asm['missing_cr7'])} others had no creatinine after the landmark, "
-   f"{th(asm['missing_cr7_hosp_discharge_before_day7'])} of them because they left hospital early (Figure 1). Median "
+   f"({pc(N / n_elig)}); the {th(asm['missing_cr7'])} others had no creatinine after the landmark (Figure 1). Median "
    f"age was {float(t1.iloc[1]['Overall'].split(' ')[0]):g} years; {sep_pct}% had a sepsis code and {mi_pct}% acute myocardial "
    "infarction (Table 1).")
 hrs = asm["cr7_hours_last_value_before_day7"]
-P_(f"Before day 7, {th(asm['icu_discharge_before_day7'])} patients ({pc(asm['icu_discharge_before_day7'] / n_elig)}) "
-   f"left the ICU and {th(asm['hosp_discharge_before_day7_alive'])} "
-   f"({pc(asm['hosp_discharge_before_day7_alive'] / n_elig)}) left hospital alive. The last creatinine before day 7 "
-   f"came from ward laboratories in {th(asm['cr7_last_value_from_ward'])} patients and was measured a median of "
-   f"{hrs[0]:.0f} hours (IQR {hrs[1]:.0f}–{hrs[2]:.0f}) before day 7. At day 7, {th(n_rec)} patients "
+P_(f"Before day 7, {th(asm['hosp_discharge_before_day7_alive'])} patients "
+   f"({pc(asm['hosp_discharge_before_day7_alive'] / n_elig)}) left hospital alive; the last creatinine came from ward "
+   f"laboratories in {th(asm['cr7_last_value_from_ward'])} (median {hrs[0]:.0f} hours before day 7). At day 7, {th(n_rec)} patients "
    f"({pc(n_rec / N)}) had recovered; non-recovery was due to death in {th(oc.loc['death', 'All'])} "
    f"({pc(oc.loc['death', 'All'] / N)}), KRT in {th(oc.loc['rrt', 'All'])} ({pc(oc.loc['rrt', 'All'] / N)}) and "
    f"persistent creatinine elevation in {th(oc.loc['creatinine', 'All'])} ({pc(oc.loc['creatinine', 'All'] / N)}). "
@@ -481,16 +478,14 @@ P_(f"The composite endpoint could be assessed in {th(Nc)} patients, of whom {th(
    f"was assessed at ICU discharge rather than at day 7. Of the {th(both_n)} patients with both endpoints, "
    f"{th(agr['1.0']['0.0'])} met the creatinine criterion for recovery at day 7 but not the composite, mostly because "
    f"of a urine criterion before ICU discharge; {th(agr['0.0']['1.0'])} showed the reverse. Median net fluid balance "
-   f"from t0 − 24 hours to L was lower in the test period ({th(cb_test)} versus {th(cb_dev)} ml). Urine output was "
-   f"similar, and the difference came from documented intravenous intake (mean difference "
-   f"{th(fl['largest_mean_intake_drop_items_dev_minus_test_ml']['Fluid intake intravascular'])} ml), which suggests a "
-   "change in charting rather than in fluid therapy.")
+   f"before L was lower in the test period ({th(cb_test)} versus {th(cb_dev)} ml) because of documented intravenous "
+   "intake, which suggests a change in charting.")
 h2("Prediction of the primary endpoint")
 lr_boot = perf.loc[["M1", "M2", "M3", "M4"]].dev_corrected
 txt = (f"In repeated cross-validation of the development set, AUROCs ranged from {perf.dev_cv.min():.2f} to "
-       f"{perf.dev_cv.max():.2f} (Table 2); optimism-corrected AUROCs of the logistic models (Harrell bootstrap, "
-       f"{summ['n_boot']} replicates) were "
-       f"{lr_boot.min():.2f}–{lr_boot.max():.2f}. In the test set, the reference model reached {A('M1')}. Urine "
+       f"{perf.dev_cv.max():.2f} (Table 2); optimism-corrected AUROCs of the logistic models were "
+       f"{lr_boot.min():.2f}–{lr_boot.max():.2f}. In the test set, the reference model reached {A('M1')} "
+       f"(Figure 2A). Urine "
        f"features were {sig('M2')} the reference ({dref('M2')}), and t0-alpha features were {sig('M3')} it "
        f"({dref('M3')}); t0-alpha features {'added' if t0_beyond else 'did not add'} discrimination beyond urine "
        f"features ({C('M4', 'M2')}). XGBoost reached {A('M5')}, TabPFN {A('M6')} and Mitra {A('M9')}; compared with "
@@ -516,10 +511,7 @@ if fair is not None:
     rng_ = lambda m: f"{fair[m].min():.2f} to {fair[m].max():.2f}"  # noqa: E731
     pre = fs.loc[("baseline", "pre-admission")] if ("baseline", "pre-admission") in fs.index else None
     P_(f"Across subgroups by sex, ethnicity and type of baseline creatinine, test AUROCs ranged from {rng_('M1')} for "
-       f"the reference model and from {rng_('M6')} for TabPFN (Supplementary Table S5)."
-       + (f" In the {th(pre.n)} test patients with a pre-admission baseline, the reference model reached "
-          f"{pre.M1:.3f}, urine features {pre.M2:.3f}, t0-alpha features {pre.M3:.3f} and TabPFN {pre.M6:.3f}."
-          if pre is not None else ""))
+       f"the reference model and from {rng_('M6')} for TabPFN (Supplementary Table S5).")
 h2("Secondary endpoint and sensitivity analyses")
 P_(f"For the composite endpoint ({th(scm['recovered_test'])} of {th(scm['n_test'])} test patients recovered), the "
    f"reference model reached {A('M1', pcm)}, urine features {pcm.loc['M2'].test_auroc:.3f} "
@@ -532,19 +524,15 @@ if len(SP) == 7:
                                                  f"{T}_recovery_cov80"))
     bc_n = [x for x in SENS if x[1] == "_all_bc_cr7"][0][3]["n_test"]
     sens_word = lambda r: "significantly improved" if (r.d_p < 0.05 and r.d_auroc_vs_ref > 0) else "did not improve"  # noqa: E731
-    P_(f"Counting missing outcomes as recovered changed the reference AUROC by "
-       f"{abs(imp7.loc['M1'].test_auroc - perf.loc['M1'].test_auroc):.3f} for the primary and "
-       f"{abs(cimp.loc['M1'].test_auroc - pcm.loc['M1'].test_auroc):.3f} for the composite endpoint (Table 5). With a "
-       "back-calculated baseline, more patients met the AKI criteria and the cohort changed "
-       f"(test set n = {th(bc_n)}); all AUROCs were higher (reference {bc.loc['M1'].test_auroc:.3f}, TabPFN "
+    P_(f"Counting missing outcomes as recovered changed the reference AUROC by at most "
+       f"{max(abs(imp7.loc['M1'].test_auroc - perf.loc['M1'].test_auroc), abs(cimp.loc['M1'].test_auroc - pcm.loc['M1'].test_auroc)):.3f} "
+       f"(Table 5). With a back-calculated baseline, the cohort changed (test set n = {th(bc_n)}); all AUROCs were higher (reference {bc.loc['M1'].test_auroc:.3f}, TabPFN "
        f"{bc.loc['M6'].test_auroc:.3f}), but urine features {sens_word(bc.loc['M2'])} the reference model "
        f"({fp(bc.loc['M2'].d_p)}), t0-alpha features {sens_word(bc.loc['M3'])} it ({fp(bc.loc['M3'].d_p)}) and TabPFN "
        f"{'remained' if bc.loc['M6'].d_p < 0.05 and bc.loc['M6'].d_auroc_vs_ref > 0 else 'was not'} better "
        f"({fp(bc.loc['M6'].d_p)}). Measuring urine output per ideal body weight changed the composite outcome in "
        f"{th(asm['composite_changed_by_ibw'])} patients; urine features then {sens_word(ibw_.loc['M2'])} the reference "
-       f"model ({fp(ibw_.loc['M2'].d_p)}). Restricting the composite to patients with ≥80% urine coverage in the last "
-       f"24 hours gave a reference AUROC of {cov.loc['M1'].test_auroc:.3f} and urine features "
-       f"{cov.loc['M2'].test_auroc:.3f} ({fp(cov.loc['M2'].d_p)}).")
+       f"model ({fp(ibw_.loc['M2'].d_p)}). Restriction to complete urine records gave similar results (Table 5).")
 h2("Accuracy of the t0-alpha forecasts")
 cr_, uo_ = fa.loc["creatinine (mg/dl)"], fa.loc["urine output (ml/kg/h)"]
 P_(f"After the landmark, the median t0-alpha creatinine forecast had a mean absolute error of {cr_.mae_t0:.2f} mg/dl "
@@ -579,9 +567,7 @@ if HAS_EXT:
        f"({fp(ext7.loc['M8'].d_p)} versus the reference). Calibration slopes ranged from {ext7.cal_slope.min():.2f} "
        f"to {ext7.cal_slope.max():.2f}.{hm_txt} For the composite endpoint ({th(sext['recovered_test'])} of "
        f"{th(sext['n_test'])} recovered), the reference model reached {A('M1', ext)} and TabPFN "
-       f"{ext.loc['M6'].test_auroc:.3f} ({fp(ext.loc['M6'].d_p)}). The t0-alpha creatinine forecast error in eICU was "
-       f"{fa_ext.loc['creatinine (mg/dl)'].mae_t0:.2f} versus {fa_ext.loc['creatinine (mg/dl)'].mae_persistence:.2f} "
-       "mg/dl for persistence.")
+       f"{ext.loc['M6'].test_auroc:.3f} ({fp(ext.loc['M6'].d_p)}).")
 
 # ---- discussion -------------------------------------------------------------------------------------------------------
 h1("Discussion")
@@ -595,16 +581,11 @@ P_(f"In {th(N)} critically ill adults whose AKI persisted 48 hours after onset, 
       + " discriminated better than logistic regression, but by a small margin"
       + (", and neither was clearly better than the other." if fm_diff.p >= 0.05 else ".")
       if fm_better else "Tabular foundation models were not significantly better than logistic regression."))
-P_("Our findings agree with the high frequency and poor prognosis of AKI in the ICU[[hoste]] and with the close link "
-   "between non-recovery and mortality.[[kellum_rec]] Systematic reviews have found moderate discrimination and "
-   "scarce validation of prognostic models for AKI outcomes.[[haredasht,lin]] In MIMIC-IV, Zhao et al. predicted "
-   "recovery after AKI with an AUROC of 0.83 using random forests, from the time of AKI diagnosis and with "
-   "cross-validation only.[[zhao]] Models for persistent sepsis-associated AKI reached AUROCs of 0.76 in "
-   "MIMIC-III[[luo]] and 0.87–0.93 in a multicohort study whose predictors included KRT and AKI stage.[[jiang]] The "
-   "urinary biomarker CCL14 predicted persistent stage 3 AKI with an AUROC of 0.83 in the prospective RUBY "
-   "study.[[ruby]] These figures are not directly comparable with ours: they refer to other prediction times, "
-   "endpoints and populations, and our landmark excludes patients who had already recovered, died or started KRT, "
-   "which removes the easiest cases. Our temporal validation also shows how performance shifts across "
+P_("In MIMIC-IV, Zhao et al. predicted recovery with an AUROC of 0.83 from the time of AKI diagnosis, with "
+   "cross-validation only.[[zhao]] Models for persistent sepsis-associated AKI reached 0.76 in MIMIC-III[[luo]] and "
+   "0.87–0.93 with KRT and AKI stage as predictors,[[jiang]] and the urinary biomarker CCL14 predicted persistent "
+   "stage 3 AKI with 0.83.[[ruby]] These figures are not directly comparable with ours: our landmark excludes "
+   "patients who had already recovered, died or started KRT, which removes the easiest cases. Our temporal validation also shows how performance shifts across "
    "periods.[[finlayson]] "
    + (f"In eICU, the reference model reached {ext7.loc['M1'].test_auroc:.2f} and TabPFN "
       f"{ext7.loc['M6'].test_auroc:.2f}"
@@ -620,10 +601,8 @@ P_("t0-alpha was pretrained on general time series and has no knowledge of creat
       if cr_.mae_t0 > cr_.mae_persistence else "Its creatinine forecasts were only slightly more accurate than "
       "carrying the last value forward")
    + f", and its 80% intervals covered only {pc(cr_.coverage_80, 0)} of observed creatinine values. Sparse creatinine "
-   "measurements, unknown future treatments and urine output driven by diuretics and fluid strategy limit what a "
-   "zero-shot forecaster can learn from 72 hours of context. The choice of endpoint also mattered. The composite "
-   f"endpoint was assessed at ICU discharge in {pc(asm['composite_assessed_at_icu_discharge'] / Nc, 0)} of patients, "
-   f"and it classified {pc(agr['1.0']['0.0'] / both_n, 0)} of patients with both endpoints as not recovered although "
+   "values and unknown future treatments limit what a zero-shot forecaster can learn from 72 hours of context. The choice of endpoint also mattered: the composite "
+   f"endpoint classified {pc(agr['1.0']['0.0'] / both_n, 0)} of patients with both endpoints as not recovered although "
    "creatinine had recovered by day 7, mostly because of oliguria before ICU discharge. "
    + ("Urine features improved the prediction of the composite endpoint but not of the creatinine endpoint, which "
       "suggests that much of their apparent value came from predicting the urine component of the outcome itself"
@@ -631,28 +610,24 @@ P_("t0-alpha was pretrained on general time series and has no knowledge of creat
          if len(SENS) == 7 and not (SP[f"{T}_recovery_ibw"].loc["M2"].d_p < 0.05) else ". ")
       if better("M2", "M1", ccm) and not urine_helps else "")
    + "A creatinine endpoint at a fixed time, with ward values, is easier to interpret and to reproduce.")
-P_("Strengths include the landmark design, which aligns all patients at a common prediction time and avoids using "
-   "information from after that time, but conditions on persistent AKI without death or KRT at 48 hours; a large "
-   "cohort; planned comparisons; temporal " + ("and multicentre external " if HAS_EXT else "")
-   + "validation; competing events handled as non-recovery; sensitivity analyses of the endpoint and baseline; "
-   "assessment of calibration and clinical utility; and a reproducible pipeline based on harmonised open data.")
+P_("Strengths include a landmark design with a common prediction time, a large cohort, planned comparisons, temporal "
+   + ("and multicentre external " if HAS_EXT else "")
+   + "validation, competing events handled as non-recovery, sensitivity analyses, assessment of calibration and "
+   "clinical utility, and a reproducible open pipeline.")
 P_("This study has limitations. "
    + ("External validation in eICU covered an earlier period (2014–2015), lacked pre-admission and ward creatinine, "
       "and diuretic doses appeared under-recorded there. " if HAS_EXT else
       "All data came from a single US centre, and external validation is needed. ")
    + f"A pre-admission baseline creatinine was available in only {pre_adm}% of patients; an in-hospital minimum may "
-   "misclassify recovery. A back-calculated baseline changed the cohort and raised all AUROCs, but not the comparisons "
-   "between models. Patients discharged before day 7 "
+   "misclassify recovery. Patients discharged before day 7 "
    "were classified by their last in-hospital creatinine, and those without any creatinine after the landmark were "
    "excluded. Missing urine hours could not trigger oliguria, which may underestimate the urine criteria. The temporal "
    "split relies on approximate admission years, and charting of intravenous intake changed between periods. The "
-   "protocol was not registered. t0-alpha was used zero-shot; fine-tuned or clinical-domain forecasting models might "
-   "perform better. The TabPFN 2.5 weights are licensed for non-commercial use only, which would restrict clinical "
+   "landmark conditions on persistent AKI without death or KRT at 48 hours. The TabPFN 2.5 weights are licensed for non-commercial use only, which would restrict clinical "
    "deployment of M6 and M7.")
 P_("In conclusion, creatinine-based kidney recovery after persistent AKI in critically ill adults was moderately "
-   f"predictable from routine ICU data at 48 hours. {concl} Future work should evaluate fine-tuned forecasting models, "
-   "kidney biomarkers and functional tests in prospective multicentre cohorts, with endpoints assessed after ICU "
-   "discharge.")
+   f"predictable from routine ICU data at 48 hours. {concl} Fine-tuned forecasting models and kidney biomarkers should "
+   "be tested prospectively.")
 cur[0] = None
 
 h1("Disclosures")
@@ -669,8 +644,8 @@ para("[Draft in CRediT format — please confirm each author's roles] Conceptual
      "B. Marahrens, N. Zeiß, S. Erfurt; Writing – review & editing: B. Marahrens, N. Zeiß, O. Ritter, D. Patschan, S. Erfurt.")
 h1("Data Sharing Statement")
 para(("MIMIC-IV and eICU are" if HAS_EXT else "MIMIC-IV is") + " available to credentialed users from PhysioNet "
-     "(https://physionet.org). The complete analysis code is provided in the Supplementary Material and will be "
-     "available at https://github.com/awbene/aki-recovery-foundation-models (archived on Zenodo, DOI: [to be added]). "
+     "(https://physionet.org). The complete analysis code is provided in the Supplementary Material and at "
+     "https://github.com/awbene/aki-recovery-foundation-models (archived on Zenodo, doi:10.5281/zenodo.25836187). "
      "Derived "
      "patient-level data cannot be shared under the PhysioNet data use agreement. Model licences: t0-alpha and Mitra, "
      "Apache 2.0; TabPFN code, Apache 2.0; TabPFN 2.5 weights, non-commercial licence (tabpfn-2.5-license-v1.1).")

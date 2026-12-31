@@ -1,7 +1,6 @@
 # Predicting kidney recovery after persistent AKI in the ICU (MIMIC-IV, eICU)
 
-Analysis code for the manuscript "Hourly Urine Output and Foundation Models for Predicting Kidney Recovery after
-Acute Kidney Injury in Critically Ill Adults: A Landmark Cohort Study".
+Analysis code for the manuscript "Urine Output and Foundation Models for Predicting Recovery from Acute Kidney Injury: A Cohort Study".
 
 **No data are included.** MIMIC-IV 3.1 and eICU-CRD 2.0 are available to credentialed users from PhysioNet
 (https://physionet.org) under their data use agreements. Patient-level derived data must not be shared.
@@ -25,4 +24,4 @@ Acute Kidney Injury in Critically Ill Adults: A Landmark Cohort Study".
 Scripts print aggregate results only.
 
 ## Licence and citation
-The code is released under the MIT License (see `LICENSE`). This licence covers the code in this repository only, not the data or the model weights: MIMIC-IV and eICU-CRD remain under their PhysioNet data use agreements, and the model weights under their own licences (TabPFN 2.5: non-commercial licence). Archived on Zenodo: DOI [to be added].
+The code is released under the MIT License (see `LICENSE`). This licence covers the code in this repository only, not the data or the model weights: MIMIC-IV and eICU-CRD remain under their PhysioNet data use agreements, and the model weights under their own licences (TabPFN 2.5: non-commercial licence). Archived on Zenodo: [doi:10.5281/zenodo.25836187](https://doi.org/10.5281/zenodo.25836187).
