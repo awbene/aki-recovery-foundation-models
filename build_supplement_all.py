@@ -1,10 +1,9 @@
 """
-Supplement for the all-ICU AKI manuscript: Supplementary Methods, Tables S1-S10, Figure S1 and the complete analysis
-code (local paths anonymised). Output: t0_all_aki_recovery_manuscript_supplement.docx
+Supplement for the all-ICU AKI manuscript: Supplementary Methods, Tables S1-S10, Figure S1 and a code availability
+note (the code itself is in the public repository). Output: t0_all_aki_recovery_manuscript_supplement.docx
 """
 import datetime
 import json
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -20,7 +19,7 @@ sg = lambda x, d=3: (lambda t: t[1:] if float(t) == 0 else t.replace("-", "−")
 fp = lambda p: "<0.001" if p < 0.001 else f"{p:.3f}"  # noqa: E731
 
 D = Doc(body_pt=11)
-D.para("**Supplementary File: Statistical Analysis Code and Supplementary Material**", size=16)
+D.para("**Supplementary Material**", size=16)
 D.para("Urine Output and Foundation Models for Predicting Recovery from Acute Kidney Injury: A Cohort Study", size=12)
 D.para(f"Version of {datetime.date.today():%d %B %Y}.", size=10)
 
@@ -206,21 +205,16 @@ D.figure(FIG / f"supp_histograms{P7}.png", "**Supplementary Figure S1.** Distrib
          "above the 99th percentile shown at the 99th percentile). Distributions were inspected visually; no "
          "normality tests were used.", width=6.5)
 
-D.h1("Supplementary Code S1. Complete analysis code")
-D.para("Run order: 00_build_reprodicu.py; run_eicu.sh (reprodICU build for eICU); run_revision_all.sh (cohorts, "
-       "t0-alpha forecasts, forecast accuracy and models for the primary and secondary endpoints, external validation "
-       "and sensitivity analyses); then 05_descriptives.py (DATA_TAG=_all OUTCOME=cr7 and OUTCOME=recovery), "
-       "08_sample_size.py and 07_figure2.py (SUFFIX_RUN=_all_cr7 DCA=nonrecovery).", size=10)
-
-
-def anon(t):
-    t = re.sub(r"~/miniconda3/envs/\w+/bin/python", "python", t)
-    return re.sub(r"/home/[^/\s\"']+", "~", t)
-
-
-for f in ["00_build_reprodicu.py", "01_build_cohort.py", "02_t0_forecast.py", "03_models.py",
-          "04_forecast_accuracy.py", "05_descriptives.py", "07_figure2.py", "08_sample_size.py", "run_eicu.sh", "run_revision_all.sh"]:
-    D.h2(f)
-    D.code(anon((HERE / f).read_text()))
+D.h1("Code availability")
+D.para("The complete analysis code is available at https://github.com/awbene/aki-recovery-foundation-models (archived "
+       "on Zenodo, doi:10.5281/zenodo.25836187). Run order:", size=10)
+D.code("00_build_reprodicu.py\n"
+       "run_eicu.sh            # reprodICU build for eICU\n"
+       "run_revision_all.sh    # cohorts, t0-alpha forecasts, forecast accuracy, models, external validation,\n"
+       "                       # sensitivity analyses\n"
+       "DATA_TAG=_all OUTCOME=cr7 python 05_descriptives.py\n"
+       "DATA_TAG=_all OUTCOME=recovery python 05_descriptives.py\n"
+       "python 08_sample_size.py\n"
+       "SUFFIX_RUN=_all_cr7 DCA=nonrecovery python 07_figure2.py")
 D.save(OUT)
 print("saved", OUT.name)

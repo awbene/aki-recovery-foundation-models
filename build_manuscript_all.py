@@ -263,6 +263,7 @@ WC, cur = {}, [None]
 def P_(text, **kw):
     if cur[0]:
         WC[cur[0]] = WC.get(cur[0], 0) + len(re.sub(r"\[\[[^\]]+\]\]|\*\*|\^|_", " ", text).split())
+    kw.setdefault("align", WD_ALIGN_PARAGRAPH.JUSTIFY)  # body text justified (Blocksatz)
     return para(text, **kw)
 
 
@@ -631,34 +632,33 @@ P_("In conclusion, creatinine-based kidney recovery after persistent AKI in crit
 cur[0] = None
 
 h1("Disclosures")
-para("All authors declare no competing interests.")
+P_("All authors declare no competing interests.")
 h1("Funding")
-para("This work received no funding.")
+P_("This work received no funding.")
 h1("Acknowledgments")
-para("None.")
+P_("None.")
 h1("Author Contributions")
-para("Conceptualization: B. Marahrens, S. Erfurt; "
+P_("Conceptualization: B. Marahrens, S. Erfurt; "
      "Data curation: B. Marahrens; Formal analysis: B. Marahrens; Methodology: B. Marahrens, N. Zeiß; Software: "
      "B. Marahrens; Validation: N. Zeiß; Supervision: O. Ritter, D. Patschan, S. Erfurt; Writing – original draft: "
      "B. Marahrens, N. Zeiß, S. Erfurt; Writing – review & editing: B. Marahrens, N. Zeiß, O. Ritter, D. Patschan, S. Erfurt.")
 h1("Data Sharing Statement")
-para(("MIMIC-IV and eICU are" if HAS_EXT else "MIMIC-IV is") + " available to credentialed users from PhysioNet "
-     "(https://physionet.org). The complete analysis code is provided in the Supplementary Material and at "
+P_(("MIMIC-IV and eICU are" if HAS_EXT else "MIMIC-IV is") + " available to credentialed users from PhysioNet "
+     "(https://physionet.org). The complete analysis code is available at "
      "https://github.com/awbene/aki-recovery-foundation-models (archived on Zenodo, doi:10.5281/zenodo.25836187). "
      "Derived "
      "patient-level data cannot be shared under the PhysioNet data use agreement. Model licences: t0-alpha and Mitra, "
      "Apache 2.0; TabPFN code, Apache 2.0; TabPFN 2.5 weights, non-commercial licence (tabpfn-2.5-license-v1.1).")
 h1("Use of Artificial Intelligence")
-para("During the preparation of this work the authors used Claude (Anthropic), through the Claude Code agent, to write "
+P_("During the preparation of this work the authors used Claude (Anthropic), through the Claude Code agent, to write "
      "and run analysis code under the authors' instructions, to search and format references, and to draft and edit the "
      "manuscript text. All data remained on local computers; only aggregate results were processed by the tool. After "
      "using this tool, the authors checked the code, the results and every reference, reviewed and edited the content "
      "as needed, and take full responsibility for the content of the published article.")
 h1("Supplementary Material")
-para("Supplementary File (Word). Supplementary Methods, Supplementary Tables S1–S10 (paired comparisons, AKI-type "
+P_("Supplementary File (Word). Supplementary Methods, Supplementary Tables S1–S10 (paired comparisons, AKI-type "
      "subgroups, forecast accuracy, outcome categories, performance by sex, ethnicity and baseline, missing data, "
-     "logistic regression equations, eICU hospital-level summary, sample size), Supplementary Figure S1 and the "
-     "complete analysis code.")
+     "logistic regression equations, eICU hospital-level summary, sample size) and Supplementary Figure S1.")
 
 h1("References")
 for i, k in enumerate(order, 1):
